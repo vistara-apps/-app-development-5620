@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: 220 88% 50%;
+    --color-accent: 140 70% 40%;
+    --color-bg: 220 25% 95%;
+    --color-surface: 0 0% 100%;
+  }
+
+  * {
+    @apply border-gray-200;
+  }
+
+  body {
+    @apply font-sans antialiased;
+    background-color: hsl(var(--color-bg));
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary text-white hover:bg-primary-600;
+  }
+
+  .btn-secondary {
+    @apply btn bg-surface text-gray-900 border border-gray-300 hover:bg-gray-50;
+  }
+
+  .card {
+    @apply bg-surface rounded-lg shadow-card border border-gray-200;
+  }
+}
